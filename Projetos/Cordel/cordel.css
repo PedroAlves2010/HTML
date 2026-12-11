@@ -60,12 +60,13 @@ section.normal{
 section.imagem{
     background-color: black;
     color: white;
-    padding: 5vh 0px 40vh 5vh;
+    padding: 10vh 0vh 20vh 5vh;
     box-shadow: inset 6px 6px 13px black;
 }
 
 section.imagem > p{
     background-color: rgba(0, 0, 0, 0.575);
+    font-size: 4vh;
     width: 50vh;
     padding: 10px 5px 0px 5vh;
     display: inline-block;
