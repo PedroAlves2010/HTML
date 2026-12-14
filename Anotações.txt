@@ -162,7 +162,7 @@ você organiza seus projetos de forma simples e fácil de achar.
 e o seu repositório remoto (deletando manualmente na página web do GitHub nas configurações).
 
 
- Imagens de fundo/Papéis de parede
+   Imagens de fundo/Papéis de parede
 
  Em HTML-CSS, você já aprendeu como usar imagens e formatá-las adequadamente ao seu site. Agora, você verá as imagens
 que não ocupam o conteúdo do site, não possuem semântica, servindo como apenas para o visual do site. Estas são as 
@@ -210,3 +210,29 @@ center: será posicionado no centro.
  background-attachment: Especifica se a imagem rola junto com o conteúdo ou se ela fica fixa no fundo, dois tipos:
  SCROLL: é o padrão, a imagem rola junto com o conteúdo, o que pode causar alguns problemas de continuação. FIXED:
 A imagem mantém se estática, ou seja, quando você rola o navegador somente o conteúdo, exceto a imagem, rola.
+
+
+   TABELAS
+
+ Antes de começar é preciso entender, tabelas são usadas para apresentar estatísticas ou dados e não para montar o 
+layout do site. Antigamente, muitos programadores usavam tabelas para montar o layout do site, depois de alguns anos
+isso mudou. Mas ainda hoje, muitas pessoas ainda usam tabelas para montar sites e não para mostrar dados. Basicamente,
+não é que tabela são proibídas em sites, elas podem sim ser usadas mas não como um layout de site.
+ Em HTML as tabelas possuem uma hierarquia: 
+                        TABLE > TABLE HEADER (TH) > TABLE ROWS (TR) > TABLE DATES (TD)
+
+ Essa hierarquia tem que ser obedecida para o site apresentar uma tabela sem problemas. Além disso, é preciso colocar 
+borda na tabela manualmente no CSS, ou melhor, na TABLE DATES. Porque usar a borda na Table não vai fazer uma divisão
+entre as células.
+ Quando preencher a borda da TABLE DATES ficará um pequeno espaço entre as bordas, para isso, em CSS, usamos BORDER-
+-COLLAPSE. Por padrão as bordas ficam separadas, para remove-las fazemos assim.
+                                            BORDER-COLLAPSE: COLLAPSE;
+
+ Para usar as tabelas em HTML respeitamos a hierarquia delas. Primeiro usa-se <table> e por seguinte > <TR> > <TD>
+ DICA: <TR> são as linhas de uma tabela e <TD> as células dessa linha.
+
+ Mais um comando interessante em CSS é o HEIGHT-ALIGN. Lembre-se do TEXT-ALIGN já aprendido antes, porém esse novo 
+comando alinha uma palavra verticalmente. Imagine o TEXT-ALIGN alinha na horizontal e HEIGHT-ALIGN na vertical.
+ HEIGH-ALIGN: top; (célula alinhada no topo)
+ HEIGH-ALIGN: middle (é o padrão, célula alinhada no meio)
+ HEIGH-ALIGN: bottom (célula alinhada na base)
