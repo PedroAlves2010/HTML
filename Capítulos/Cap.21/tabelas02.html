@@ -18,23 +18,41 @@
             text-align: right;
         }
         thead{
-            background-color: gray;
+            background-color: dimgray;
             color: white;
         }
         tfoot{
             background-color: gray;
         }
+        caption{
+            padding: 10px;
+            background-color: lightgray;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        /* Efeito zabrado*/
+        
+        tbody > tr:nth-child(odd){ /* ou (2n-1) */
+            background-color: lightgray;
+        }
+        tbody >tr:nth-child(even){ /* ou (2n) */
+            background-color: white;
+        }
+        /* Outros valores possíveis: (3n), (5n), (7n)...*/
     </style>
 </head>
 <body>
     <h1>Tabelas Grandes</h1>
 
     <table>
+        <caption>
+            População por Estado
+        </caption>
         <thead>
             <tr>
-                <th>Estados</th>
-                <th>População</th>
-                <th>Ocupa em %</th>
+                <th scope="col">Estados</th>
+                <th scope="col">População</th>
+                <th scope="col" style="width: 100px;">Ocupa em %</th>
             </tr>
         </thead>
 
@@ -178,9 +196,9 @@
 
         <tfoot>
             <tr>
-                <td><strong>População total do país:</strong></td>
-                <td class="num"><strong>214 211 951</strong></td>
-                <td><strong>100%</strong></td>
+                <th scope="row"><strong>População total do país:</strong></th>
+                <th class="num"><strong>214 211 951</strong></th>
+                <th><strong>100%</strong></th>
             </tr>
         </tfoot>
     </table>

@@ -219,7 +219,7 @@ layout do site. Antigamente, muitos programadores usavam tabelas para montar o l
 isso mudou. Mas ainda hoje, muitas pessoas ainda usam tabelas para montar sites e não para mostrar dados. Basicamente,
 não é que tabela são proibídas em sites, elas podem sim ser usadas mas não como um layout de site.
  Em HTML as tabelas possuem uma hierarquia: 
-                        TABLE > TABLE HEADER (TH) > TABLE ROWS (TR) > TABLE DATES (TD)
+                        TABLE > TABLE ROWS (TR) > TABLE HEADER (TH) > TABLE DATES (TD)
 
  Essa hierarquia tem que ser obedecida para o site apresentar uma tabela sem problemas. Além disso, é preciso colocar 
 borda na tabela manualmente no CSS, ou melhor, na TABLE DATES. Porque usar a borda na Table não vai fazer uma divisão
@@ -236,3 +236,36 @@ comando alinha uma palavra verticalmente. Imagine o TEXT-ALIGN alinha na horizon
  HEIGH-ALIGN: top; (célula alinhada no topo)
  HEIGH-ALIGN: middle (é o padrão, célula alinhada no meio)
  HEIGH-ALIGN: bottom (célula alinhada na base)
+
+ Alguns dizem que para tabelas grandes é recomendado adotar uma maneira diferente, não é obrigatório mas é mais orga
+nizado. Para tabelas grande com várias células, usamos 3 tags: <THEAD> <TBODY> <TFOOT>. São basicamente o cabeçalho,
+o corpo e o rodapé de uma tabela. Dentro da tag <table> coloque THEAD TBODY TFOOT, e dentro destas use a hierarquia
+que você já conhece. São pequenas mudanças que são feitas, mas que ajudam a se organizar melhor em uma tabela grande
+isso é garantido.
+
+  Caption, Scope e Efeito Zebrado.
+
+ Continuando o conceito de tabelas, esses novos itens são bem importantes também, veja o que eles significam:
+ CAPTION -> Em HTML, a tag <CAPTION> funcionará como o título da tabela, ficando centralizada no meio dela.
+
+ SCOPE -> Em Html, dentro da tag de cabeçalho ( <th> ) nós definimos que informações compõe aquela célula, exemplo:
+Em uma tabela tem o <TH>Estados</TH> e tudo abaixo da coluna é uma informação de "Estados". Então fazemos assim:
+<TH SCOPE="col"> ou <TH SCOPE="row">. "col" é quando as informações estão pela coluna, "row" é quando as informações
+estão pela fileira. Visualmente isso não altera nada, mas para o site é importante definir essas informações.
+
+ Efeito Zebrado -> Em tabelas com muitas colunas, nosso cérebro fica confuso tentando procurar a célula certa de uma
+linha. Para evitar esses problemas e facilitar a visualização, Em CSS usamos um pseudo-código que ativa um efeito 
+zebrado, usando o seguinte comando:
+                                           TR:NTH-CHIELD(N){ ... }
+ NTH-CHIELD podem fazer um efeito zebrado, exemplo: depois disso colocamos um background-color gray; entre os () 
+podemos colocar o efeito de duas formas diferentes. (even) ou (odd), que é ímpar e par em inglês, os comandos dentro
+do pseudo-código aplicarão para linhas ímpares ou pares, exemplo: NTH-CHIELD(ODD){ background-color: gray } as linhas
+de número par ficarão com a cor no fundo cinza. 
+ Também podemos colocar números e em seguida um N -> (2N), (5N), (7N)... o número mencionado será a quantidade que
+o site vai pular uma linha e executar o comando, exemplo: usando o mesmo exemplo de antes, se colocarmos (5N) o site
+vai contar 5 linhas, e na quinta linha ele vai pintar o fundo de cinza. Se fosse (2N), a cada duas linhas a última é
+pintada de cinza, se (7N) conta 7 linhas e na sétima pinta de cinza e por conseguinte.
+ Dá pra usar um número para replicar o ODD e o Even. Para ODD é apenas (2N) e EVEN usamos (2N-1), ou seja, desse modo
+tanto ODD e EVEN, tanto (2N) e (2N-1) são o mesmo. 
+ Mais uma coisa, Esse pseudo-código não se limita com background-color, dá pra usar "color", "font-weight", text-de
+coration" e muito mais. 
