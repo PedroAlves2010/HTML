@@ -251,7 +251,8 @@ isso é garantido.
  SCOPE -> Em Html, dentro da tag de cabeçalho ( <th> ) nós definimos que informações compõe aquela célula, exemplo:
 Em uma tabela tem o <TH>Estados</TH> e tudo abaixo da coluna é uma informação de "Estados". Então fazemos assim:
 <TH SCOPE="col"> ou <TH SCOPE="row">. "col" é quando as informações estão pela coluna, "row" é quando as informações
-estão pela fileira. Visualmente isso não altera nada, mas para o site é importante definir essas informações.
+estão pela fileira. Visualmente isso não altera nada, mas para o site é importante definir essas informações. Caso
+a coluna/linha esteja mesclada, utilizamos "rowgroup", se for linha, ou "colgroup", se for coluna.
 
  Efeito Zebrado -> Em tabelas com muitas colunas, nosso cérebro fica confuso tentando procurar a célula certa de uma
 linha. Para evitar esses problemas e facilitar a visualização, Em CSS usamos um pseudo-código que ativa um efeito 
@@ -269,3 +270,23 @@ pintada de cinza, se (7N) conta 7 linhas e na sétima pinta de cinza e por conse
 tanto ODD e EVEN, tanto (2N) e (2N-1) são o mesmo. 
  Mais uma coisa, Esse pseudo-código não se limita com background-color, dá pra usar "color", "font-weight", text-de
 coration" e muito mais. 
+
+  Mesclagens, colgroup e tabela responsiva
+
+ Mesclagem de células -> Em HTML, dentro de uma tag de célula coloque COLSPAN="N" ou ROWSPAN="N" (ROWSPAN para a 
+célula se mesclar com a linha de baixo e COLSPAN para mesclar com a próxima coluna). "N" é quantas colunas/linhas
+irão se mesclar).
+
+ Colgroup -> Não confunda com o scope, esse colgroup é uma tag em HTML. Dentro dessa tag <COLGROUP> colocamos as tags
+<col> para conseguirmos configurarmos as colunas como quisermos. Vamos supor que temos uma tabela de 4 colunas e 
+colocamos 3 <col>, cada col corresponde a sua coluna. No segundo <col> colocamos "colspan=2", ou seja, o que 
+configurarmos no segundo <col> vai aplicar tanto para a segunda coluna tanto para terceira coluna. O primeiro <col> e
+funcionará para a primeira coluna e o último para a quarta coluna. Isso é um exemplo de quando tem menos <col> do que
+as colunas da tabela, caso queira configurar manualmente cada uma, aí sim você coloca o número de <col> dependendo da
+quantidade de colunas da tabela original.
+
+ Tabela responsiva -> Para fazer uma tabela se adaptar ao tamanho do navegador fazemos o seguinte, colocamos a tabela
+dentro de uma <DIV>, depois em CSS fazemos a seguinte configuração: "OVERFLOW: AUTO;"'. Este comando "OVERFLOW" 
+usaremos para criar uma barra somente para a tabela, não para o site, vindo junto com o comando "auto". Existem dois
+tipos: 'OVERFLOW-X' e 'OVERFLOW-Y'. Eles dizem onde criar uma barra de deslize, se é o eixo X (barra lateral) ou no
+eixo Y (barra vertical), o mais comum é criar uma tabela lateral usando o OVERFLOW-X.
